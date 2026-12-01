@@ -13,7 +13,7 @@ zle -N _ghq_src
 qq() {
   local line file hit errlog
   errlog=$(mktemp)
-  line=$(qmd query "$*" --all --json --full-path 2>"$errlog" |
+  line=$(qmd query "$*" --all --json --full-path --min-score 0.3 2>"$errlog" |
     jq -r '.[] | [(if (.title // "") == "" then (.file | split("/") | .[-1]) else .title end), .file, (.line // 1)] | @tsv' |
     fzf --delimiter=$'\t' --with-nth=1 --prompt='qmd> ' \
       --preview 'bat --color=always --style=numbers --paging=never --highlight-line {3} {2}' \
