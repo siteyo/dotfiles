@@ -14,10 +14,10 @@ qq() {
   local line file hit errlog
   errlog=$(mktemp)
   line=$(qmd query "$*" --all --json --full-path --min-score 0.3 2>"$errlog" |
-    jq -r '.[] | [(if (.title // "") == "" then (.file | split("/") | .[-1]) else .title end), .file, (.line // 1)] | @tsv' |
-    fzf --delimiter=$'\t' --with-nth=1 --prompt='qmd> ' \
-      --preview 'bat --color=always --style=numbers --paging=never --highlight-line {3} {2}' \
-      --preview-window='right,60%,wrap,+{3}-5')
+    jq -r '.[] | [(((.score // 0) * 100 | round) / 100 | tostring), (if (.title // "") == "" then (.file | split("/") | .[-1]) else .title end), .file, (.line // 1)] | @tsv' |
+    fzf --delimiter=$'\t' --with-nth=1,2 --prompt='qmd> ' \
+      --preview 'echo "score: {1}"; bat --color=always --style=numbers --paging=never --highlight-line {4} {3}' \
+      --preview-window='right,60%,wrap,+{4}-4')
   if [ -z "$line" ]; then
     [ -s "$errlog" ] && cat "$errlog" >&2
     rm -f "$errlog"
@@ -25,8 +25,8 @@ qq() {
   fi
   rm -f "$errlog"
 
-  file=$(printf '%s' "$line" | cut -f2)
-  hit=$(printf '%s' "$line" | cut -f3)
+  file=$(printf '%s' "$line" | cut -f3)
+  hit=$(printf '%s' "$line" | cut -f4)
   if [ -f "$file" ]; then
     case "${EDITOR:-nvim}" in
     *nvim* | *vim* | *vi) ${EDITOR:-nvim} "+$hit" "$file" ;;
