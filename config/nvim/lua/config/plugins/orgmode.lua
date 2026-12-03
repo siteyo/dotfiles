@@ -29,7 +29,7 @@ return {
         DONE = ":foreground #449dab",
         CANCELED = ":foreground #545c7e",
       },
-      org_tags_exclude_from_inheritance = { "Project" },
+      org_tags_exclude_from_inheritance = { "Project", "Effort" },
       org_capture_templates = {
         t = {
           description = "Task",
@@ -39,6 +39,11 @@ return {
         l = {
           description = "Plan",
           template = "* %?\n%^T",
+          target = "~/org/agenda/inbox.org",
+        },
+        r = {
+          description = "Project",
+          template = "* %?                    :Project:\n:PROPERTYES:\n:CATEGORY:\n:END:",
           target = "~/org/agenda/inbox.org",
         },
       },
@@ -60,6 +65,7 @@ return {
               match = '-Someday+TODO="NEXT"',
               org_agenda_overriding_header = "Unscheduled",
               org_agenda_todo_ignore_scheduled = "all",
+              org_agenda_todo_ignore_deadlines = "future",
             },
           },
         },
@@ -68,8 +74,14 @@ return {
           types = {
             {
               type = "tags",
-              match = "Project-Someday",
+              match = "Project-Effort-Someday",
               org_agenda_overriding_header = "Projects",
+              -- org_agenda_remove_tags = true,
+            },
+            {
+              type = "tags",
+              match = "Effort-Someday",
+              org_agenda_overriding_header = "Efforts",
               -- org_agenda_remove_tags = true,
             },
             {
