@@ -43,7 +43,7 @@ return {
         },
         r = {
           description = "Project",
-          template = "* %?                    :Project:\n:PROPERTYES:\n:CATEGORY:\n:END:",
+          template = "* %?                    :Project:\n:PROPERTIES:\n:CATEGORY:\n:END:",
           target = "~/org/agenda/inbox.org",
         },
       },
