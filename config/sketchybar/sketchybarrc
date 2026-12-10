@@ -39,17 +39,18 @@ default=(
     background.height=30
     background.corner_radius=5
 
-    icon.font="0xProto Nerd Font:Regular:14.0"
+    icon.font="0xProto Nerd Font:Regular"
     icon.font.size=18
     icon.align=center
     icon.color="$COLOR_CYAN"
-    icon.padding_left=6
-    icon.padding_right=2
+    icon.padding_left=2
+    icon.padding_right=4
 
-    label.font="0xProto Nerd Font:Regular:14.0"
+    label.font="0xProto Nerd Font:Regular"
+    label.font.size=14
     label.color="$COLOR_FG"
     label.padding_left=2
-    label.padding_right=6
+    label.padding_right=4
 )
 sketchybar --default "${default[@]}"
 
@@ -134,7 +135,7 @@ sketchybar --add item clock right \
     --subscribe battery system_woke power_source_change \
     \
     --add item separator1 right \
-    --set separator1 icon="/" \
+    --set separator1 icon="󰂵" icon.color="$COLOR_PURPLE" label.drawing=off \
     \
     --add item org_clock right \
     --set org_clock update_freq=600 script="$PLUGIN_DIR/org_clock.sh" \
@@ -165,7 +166,18 @@ sketchybar --add item clock right \
     --subscribe org_inbox system_woke \
     \
     --add item separator2 right \
-    --set separator2 icon="/" \
+    --set separator2 icon="󰂵" icon.color="$COLOR_PURPLE" label.drawing=off \
+    \
+    --add item org_project_someday right \
+    --set org_project_someday update_freq=600 script=$"$PLUGIN_DIR/org_project_someday.sh" \
+    --subscribe org_project_someday system_woke \
+    \
+    --add item org_project right \
+    --set org_project update_freq=600 script="$PLUGIN_DIR/org_project.sh" \
+    --subscribe org_project system_woke \
+    \
+    --add item separator3 right \
+    --set separator3 icon="󰂵" icon.color="$COLOR_PURPLE" label.drawing=off \
     \
     --add item effort_sleeping right \
     --set effort_sleeping update_freq=600 script="$PLUGIN_DIR/effort_sleeping.sh" \
@@ -187,8 +199,8 @@ sketchybar --add item clock right \
     --set inbox update_freq=600 script="$PLUGIN_DIR/inbox.sh" \
     --subscribe effort system_woke
 # \
-# --add item separator3 right \
-# --set separator3 icon="/"
+# --add item separator4 right \
+# --set separator4 icon="󱗿" icon.font.size=16 icon.color="$COLOR_PURPLE" label.drawing=off \
 # \
 # --add item slack right \
 # --set slack update_freq=180 script="$PLUGIN_DIR/slack.sh" \

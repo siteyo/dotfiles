@@ -2,6 +2,7 @@
 
 # shellcheck disable=SC1091
 
+source "$CONFIG_DIR/color.sh"
 source "${CONFIG_DIR}/icons.sh"
 
 NOTES_DIR="$HOME/notes"
@@ -9,11 +10,16 @@ COUNT=$(rg -l "^  - effort/on$" -g "!x/" "$NOTES_DIR" | wc -l | tr -d ' ')
 
 if [[ $COUNT == 0 ]]; then
   sketchybar --set "$NAME" drawing=off
-else
+elif [[ $COUNT -ge 5 ]]; then
   sketchybar --set "$NAME" \
+    icon.color="$COLOR_RED" \
     icon="$ICON_ON" \
     label="$COUNT" \
-    drawing=on \
-    icon.padding_left=6 \
-    icon.padding_right=2
+    drawing=on
+else
+  sketchybar --set "$NAME" \
+    icon.color="$COLOR_CYAN" \
+    icon="$ICON_ON" \
+    label="$COUNT" \
+    drawing=on
 fi

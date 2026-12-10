@@ -31,6 +31,17 @@ M.exists = function(name)
   end
 end
 
+--- @param list any[]
+--- @param value any
+M.contains = function(list, value)
+  for _, v in ipairs(list) do
+    if v == value then
+      return true
+    end
+  end
+  return false
+end
+
 -- Set submode mapping
 ---@param mode string | string[]
 ---@param lhs string

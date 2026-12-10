@@ -12,7 +12,5 @@ else
   sketchybar --set "$NAME" \
     icon="$ICON_INBOX" \
     label="$COUNT" \
-    drawing=on \
-    icon.padding_left=6 \
-    icon.padding_right=2
+    drawing=on
 fi

@@ -18,7 +18,5 @@ else
   sketchybar --set "$NAME" \
     icon="$ICON_PEN" \
     label="$CLOCKIN_TITLE" \
-    drawing=on \
-    icon.padding_left=6 \
-    icon.padding_right=2
+    drawing=on
 fi
