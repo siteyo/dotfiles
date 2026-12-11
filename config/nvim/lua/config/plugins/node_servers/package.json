@@ -5,6 +5,6 @@
     "bash-language-server": "^3.3.1",
     "typescript-language-server": "^6.0.0",
     "vim-language-server": "^2.3.1",
-    "vscode-langservers-extracted": "^4.8.0"
+    "vscode-langservers-extracted": "^4.7.0"
   }
 }

@@ -43,7 +43,7 @@ return {
         },
         r = {
           description = "Project",
-          template = "* %?                    :Project:\n:PROPERTYES:\n:CATEGORY:\n:END:",
+          template = "* %?                    :Project:\n:PROPERTIES:\n:CATEGORY:\n:END:",
           target = "~/org/agenda/inbox.org",
         },
       },
@@ -127,9 +127,11 @@ return {
       opts = require("config.private").merge("orgmode", opts)
       require("orgmode").setup(opts)
 
+      local util = require("config.util")
+
       local org_json_dir = vim.fn.stdpath("data") .. "/orgmode/"
       -- Create dest dir
-      if not require("config.util").exists(org_json_dir) then
+      if not util.exists(org_json_dir) then
         vim.fn.jobstart({ "mkdir", "-p", org_json_dir }, {
           on_exit = function()
             Snacks.notify("Create directory: ", org_json_dir)
@@ -141,7 +143,7 @@ return {
         local deadline_threshold = os.time() + (opts.org_deadline_warning_days * 86400) -- 3600sec/hour * 24h = 86400sec
         local deadline_threshold_timestamp = os.date(deadline_threshold)
 
-        local task_data = { todo = {}, plan = {} }
+        local task_data = { todo = {}, plan = {}, project = {} }
         for _, headline in ipairs(parsed_org_file.headlines) do
           local has_active_date_today = false
           for _, date in ipairs(headline.dates or {}) do
@@ -161,14 +163,25 @@ return {
               clocked_in = headline._section:is_clocked_in(),
               is_archived = headline.is_archived,
             })
-          elseif #(headline.dates or {}) > 0 then
-            table.insert(task_data.plan, {
-              title = headline.title,
-              date_today = has_active_date_today,
-              clocked_in = headline._section:is_clocked_in(),
-              is_archived = headline.is_archived,
-              tags = headline.all_tags,
-            })
+          else
+            if #(headline.dates or {}) > 0 then
+              table.insert(task_data.plan, {
+                title = headline.title,
+                date_today = has_active_date_today,
+                clocked_in = headline._section:is_clocked_in(),
+                is_archived = headline.is_archived,
+                tags = headline.all_tags,
+              })
+            elseif util.contains(headline.all_tags or {}, "Project") then
+              table.insert(task_data.project, {
+                title = headline.title,
+                tags = headline.all_tags,
+                deadline_warning = headline.deadline
+                  and (headline.deadline.timestamp - deadline_threshold_timestamp) < 0,
+                deadline_overdue = headline.deadline and headline.deadline:is_past("day"),
+                is_archived = headline.is_archived,
+              })
+            end
           end
         end
 
