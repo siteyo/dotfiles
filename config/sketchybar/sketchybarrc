@@ -168,8 +168,12 @@ sketchybar --add item clock right \
     --add item separator2 right \
     --set separator2 icon="󰂵" icon.color="$COLOR_PURPLE" label.drawing=off \
     \
+    --add item org_project_deadline right \
+    --set org_project_deadline update_freq=600 script="$PLUGIN_DIR/org_project_deadline.sh" \
+    --subscript org_project_deadline system_woke \
+    \
     --add item org_project_someday right \
-    --set org_project_someday update_freq=600 script=$"$PLUGIN_DIR/org_project_someday.sh" \
+    --set org_project_someday update_freq=600 script="$PLUGIN_DIR/org_project_someday.sh" \
     --subscribe org_project_someday system_woke \
     \
     --add item org_project right \
