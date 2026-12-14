@@ -86,7 +86,7 @@ return {
             },
             {
               type = "tags_todo",
-              match = '-Project-Someday+TODO="TODO"',
+              match = '-Project-Someday-Wishlist+TODO="TODO"',
               org_agenda_overriding_header = "Todos",
               org_agenda_todo_ignore_scheduled = "past",
               org_agenda_todo_ignore_deadlines = "far",
@@ -112,6 +112,16 @@ return {
               type = "tags",
               match = "Someday",
               org_agenda_overriding_header = "Someday",
+            },
+          },
+        },
+        w = {
+          description = "Wishlist",
+          types = {
+            {
+              type = "tags_todo",
+              match = '+TODO="TODO"+Wishlist',
+              org_agenda_overriding_header = "Wishlist",
             },
           },
         },
