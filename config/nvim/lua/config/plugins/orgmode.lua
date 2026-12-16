@@ -53,17 +53,29 @@ return {
       -- win_split_mode = { "float", 0.8 },
       org_agenda_custom_commands = {
         n = {
-          description = "Next Actions",
+          description = "Todos + Next Actions",
           types = {
             {
               type = "tags_todo",
-              match = '-Someday+TODO="NEXT"',
-              org_agenda_overriding_header = "All",
+              match = '-Someday-Wishlist+TODO="TODO"',
+              org_agenda_overriding_header = "Todos",
             },
             {
               type = "tags_todo",
-              match = '-Someday+TODO="NEXT"',
-              org_agenda_overriding_header = "Unscheduled",
+              match = '-Someday-Wishlist+TODO="TODO"',
+              org_agenda_overriding_header = "Todos / Unscheduled",
+              org_agenda_todo_ignore_scheduled = "all",
+              org_agenda_todo_ignore_deadlines = "future",
+            },
+            {
+              type = "tags_todo",
+              match = '-Someday-Wishlist+TODO="NEXT"',
+              org_agenda_overriding_header = "Next",
+            },
+            {
+              type = "tags_todo",
+              match = '-Someday-Wishlist+TODO="NEXT"',
+              org_agenda_overriding_header = "Next / Unscheduled",
               org_agenda_todo_ignore_scheduled = "all",
               org_agenda_todo_ignore_deadlines = "future",
             },
@@ -93,14 +105,14 @@ return {
             },
             {
               type = "tags_todo",
-              match = '-Project-Someday+TODO="NEXT"',
+              match = '-Project-Someday-Wishlist+TODO="NEXT"',
               org_agenda_overriding_header = "Next Actions",
               org_agenda_todo_ignore_scheduled = "past",
               org_agenda_todo_ignore_deadlines = "far",
             },
             {
               type = "tags_todo",
-              match = '+TODO="WAIT"',
+              match = '-Someday-Wishlist+TODO="WAIT"',
               org_agenda_overriding_header = "Waiting for",
             },
           },
