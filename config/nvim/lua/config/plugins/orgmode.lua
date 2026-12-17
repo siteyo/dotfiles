@@ -57,18 +57,6 @@ return {
           types = {
             {
               type = "tags_todo",
-              match = '-Someday-Wishlist+TODO="TODO"',
-              org_agenda_overriding_header = "Todos",
-            },
-            {
-              type = "tags_todo",
-              match = '-Someday-Wishlist+TODO="TODO"',
-              org_agenda_overriding_header = "Todos / Unscheduled",
-              org_agenda_todo_ignore_scheduled = "all",
-              org_agenda_todo_ignore_deadlines = "future",
-            },
-            {
-              type = "tags_todo",
               match = '-Someday-Wishlist+TODO="NEXT"',
               org_agenda_overriding_header = "Next",
             },
@@ -85,35 +73,73 @@ return {
           description = "Review",
           types = {
             {
+              org_agenda_overriding_header = "🔥 On",
               type = "tags",
-              match = "Project-Effort-Someday",
-              org_agenda_overriding_header = "Projects",
-              -- org_agenda_remove_tags = true,
+              match = "+Project+On-Someday",
             },
             {
+              org_agenda_overriding_header = "🍳 Ogoingn",
               type = "tags",
-              match = "Effort-Someday",
-              org_agenda_overriding_header = "Efforts",
-              -- org_agenda_remove_tags = true,
+              match = "+Project+Ongoing-Someday",
             },
             {
+              org_agenda_overriding_header = "🥘 Simmering",
+              type = "tags",
+              match = "+Project+Simmering-Someday",
+            },
+            {
+              org_agenda_overriding_header = "💤 Sleeping",
+              type = "tags",
+              match = "+Project+Sleeping-Someday",
+            },
+            {
+              org_agenda_overriding_header = "📋 No Effort",
+              type = "tags",
+              match = "+Project-On-Ongoing-Simmering-Sleeping-Someday",
+            },
+            {
+              org_agenda_overriding_header = "📥 Inbox",
               type = "tags_todo",
-              match = '-Project-Someday-Wishlist+TODO="TODO"',
-              org_agenda_overriding_header = "Todos",
-              org_agenda_todo_ignore_scheduled = "past",
-              org_agenda_todo_ignore_deadlines = "far",
+              org_agenda_files = { "~/org/agenda/inbox.org" },
             },
             {
+              org_agenda_overriding_header = "✅ Todos",
               type = "tags_todo",
-              match = '-Project-Someday-Wishlist+TODO="NEXT"',
-              org_agenda_overriding_header = "Next Actions",
-              org_agenda_todo_ignore_scheduled = "past",
-              org_agenda_todo_ignore_deadlines = "far",
+              match = '-Someday-Wishlist+TODO="TODO"',
             },
             {
+              org_agenda_overriding_header = "⏳ Waiting for",
               type = "tags_todo",
               match = '-Someday-Wishlist+TODO="WAIT"',
-              org_agenda_overriding_header = "Waiting for",
+            },
+          },
+        },
+        p = {
+          description = "Project Todos",
+          types = {
+            {
+              org_agenda_overriding_header = "🔥 On",
+              type = "tags",
+              match = "On-Someday",
+              org_agenda_sorting_strategy = { tags = { "category-up", "priority-down" } },
+            },
+            {
+              org_agenda_overriding_header = "🍳 Ogoingn",
+              type = "tags",
+              match = "Ongoing-Someday",
+              org_agenda_sorting_strategy = { tags = { "category-up", "priority-down" } },
+            },
+            {
+              org_agenda_overriding_header = "🥘 Simmering",
+              type = "tags",
+              match = "Simmering-Someday",
+              org_agenda_sorting_strategy = { tags = { "category-up", "priority-down" } },
+            },
+            {
+              org_agenda_overriding_header = "💤 Sleeping",
+              type = "tags",
+              match = "Sleeping-Someday",
+              org_agenda_sorting_strategy = { tags = { "category-up", "priority-down" } },
             },
           },
         },
@@ -121,9 +147,9 @@ return {
           description = "Someday",
           types = {
             {
+              org_agenda_overriding_header = "🌙 Someday",
               type = "tags",
               match = "Someday",
-              org_agenda_overriding_header = "Someday",
             },
           },
         },
@@ -131,9 +157,9 @@ return {
           description = "Wishlist",
           types = {
             {
+              org_agenda_overriding_header = "📋 Wishlist",
               type = "tags_todo",
               match = '+TODO="TODO"+Wishlist',
-              org_agenda_overriding_header = "Wishlist",
             },
           },
         },
