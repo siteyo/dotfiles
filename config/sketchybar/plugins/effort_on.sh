@@ -5,8 +5,19 @@
 source "$CONFIG_DIR/color.sh"
 source "${CONFIG_DIR}/icons.sh"
 
-NOTES_DIR="$HOME/notes"
-COUNT=$(rg -l "^  - effort/on$" -g "!x/" "$NOTES_DIR" | wc -l | tr -d ' ')
+ORG_JSON_DIR="$HOME/.local/share/nvim/orgmode"
+COUNT=$(
+  jq '
+    [
+      .project[]
+      | select(
+          .is_archived == false
+          and ((.tags // []) | index("On"))
+        )
+    ]
+  ' "$ORG_JSON_DIR"/*.json |
+    jq -s 'flatten | length'
+)
 
 if [[ $COUNT == 0 ]]; then
   sketchybar --set "$NAME" drawing=off
