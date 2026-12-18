@@ -56,14 +56,14 @@ return {
           description = "Todos + Next Actions",
           types = {
             {
+              org_agenda_overriding_header = "Next",
               type = "tags_todo",
               match = '-Someday-Wishlist+TODO="NEXT"',
-              org_agenda_overriding_header = "Next",
             },
             {
+              org_agenda_overriding_header = "Next / Unscheduled",
               type = "tags_todo",
               match = '-Someday-Wishlist+TODO="NEXT"',
-              org_agenda_overriding_header = "Next / Unscheduled",
               org_agenda_todo_ignore_scheduled = "all",
               org_agenda_todo_ignore_deadlines = "future",
             },
@@ -76,26 +76,37 @@ return {
               org_agenda_overriding_header = "🔥 On",
               type = "tags",
               match = "+Project+On-Someday",
+              org_agenda_remove_tags = true,
             },
             {
               org_agenda_overriding_header = "🍳 Ogoingn",
               type = "tags",
               match = "+Project+Ongoing-Someday",
+              org_agenda_remove_tags = true,
             },
             {
               org_agenda_overriding_header = "🥘 Simmering",
               type = "tags",
               match = "+Project+Simmering-Someday",
+              org_agenda_remove_tags = true,
             },
             {
               org_agenda_overriding_header = "💤 Sleeping",
               type = "tags",
               match = "+Project+Sleeping-Someday",
+              org_agenda_remove_tags = true,
+            },
+            {
+              org_agenda_overriding_header = "🌙 Someday",
+              type = "tags",
+              match = "+Project+Someday",
+              org_agenda_remove_tags = true,
             },
             {
               org_agenda_overriding_header = "📋 No Effort",
               type = "tags",
-              match = "+Project-On-Ongoing-Simmering-Sleeping-Someday",
+              match = "+Project-Effort-Someday",
+              org_agenda_remove_tags = true,
             },
             {
               org_agenda_overriding_header = "📥 Inbox",
@@ -114,7 +125,7 @@ return {
             },
           },
         },
-        p = {
+        j = {
           description = "Project Todos",
           types = {
             {

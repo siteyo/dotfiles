@@ -20,6 +20,7 @@ export ICON_DEADLINE=  # orgmode
 export ICON_SOMEDAY=󰤄   # orgmode someday list
 export ICON_PEN=       # orgmode
 export ICON_PROJECT=   # orgmode
+export ICON_COMM=      # orgmode
 export ICON_ON=󰈸        # PKM
 export ICON_ONGOING=󰓞   # PKM
 export ICON_SIMMERING=󰙚 # PKM
