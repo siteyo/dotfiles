@@ -97,6 +97,12 @@ return {
               org_agenda_remove_tags = true,
             },
             {
+              org_agenda_overriding_header = "🏷️ No Status",
+              type = "tags",
+              match = "+Project-On-Ongoing-Simmering-Sleeping-Someday",
+              org_agenda_remove_tags = true,
+            },
+            {
               org_agenda_overriding_header = "🌙 Someday",
               type = "tags",
               match = "+Project+Someday",
