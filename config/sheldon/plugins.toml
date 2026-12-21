@@ -25,13 +25,9 @@ use = ["tools.zsh"]
 [plugins.zeno]
 github = "yuki-yano/zeno.zsh"
 
-[plugins.vim-mode]
-inline = 'bindkey -v'
-
-[plugins.zsh-autosuggestions]
-github = 'zsh-users/zsh-autosuggestions'
-use = ['{{ name }}.zsh']
-
+# [plugins.vim-mode]
+# inline = 'bindkey -v'
+#
 [plugins.powerlevel10k]
 github = 'romkatv/powerlevel10k'
 
@@ -60,3 +56,14 @@ use = ["bindkey.zsh"]
 [plugins.dotfiles-highlighting]
 local = "~/.config/zsh"
 use = ["highlighting.zsh"]
+
+[plugins.dotfiles-vi-mode]
+local = "~/.config/zsh"
+use = ["vi-mode.zsh"]
+
+[plugins.zsh-vi-mode]
+github = "jeffreytse/zsh-vi-mode"
+
+[plugins.zsh-autosuggestions]
+github = 'zsh-users/zsh-autosuggestions'
+use = ['{{ name }}.zsh']
