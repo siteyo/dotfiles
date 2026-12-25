@@ -21,7 +21,7 @@ COUNT=$(
 
 if [[ $COUNT == 0 ]]; then
   sketchybar --set "$NAME" drawing=off
-elif [[ $COUNT -ge 5 ]]; then
+elif [[ $COUNT -ge 3 ]]; then
   sketchybar --set "$NAME" \
     icon.color="$COLOR_RED" \
     icon="$ICON_ON" \
